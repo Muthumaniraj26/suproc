@@ -2,8 +2,6 @@ import os
 import re
 import json
 from datetime import datetime
-from google import genai
-from google.genai import types
 from agent.db import search_entities, get_entity_details
 from agent.validator import validate_entity
 
@@ -13,7 +11,7 @@ CURRENT_DATE_STR = "2026-07-06"
 def parse_query_simulated(query: str) -> tuple[str, dict, dict]:
     """
     Simulated parsing of user queries using rule-based keyword extraction.
-    Used for pytest and when Gemini API key is not available.
+    Used to parse constraints from the query.
     """
     query_lower = query.lower()
     
@@ -82,70 +80,6 @@ def parse_query_simulated(query: str) -> tuple[str, dict, dict]:
         
     return entity_type, hard_constraints, optional_preferences
 
-def query_gemini_parse(api_key: str, query: str) -> tuple[str, dict, dict]:
-    """
-    Use live Gemini model to parse constraints.
-    """
-    client = genai.Client(api_key=api_key)
-    
-    prompt = f"""
-    Analyze the following business request and extract constraint details.
-    Request: "{query}"
-    
-    You must classify the request entity type into one of: 'suppliers', 'professionals', 'projects'.
-    Extract hard constraints (criteria that MUST be met, e.g. location, certifications, max lead time, max rate, minimum budget).
-    Extract optional preferences (preferred but not strictly required, e.g. minimum ratings, optional skills).
-    
-    Respond STRICTLY in JSON format with keys:
-    - "entity_type": string
-    - "hard_constraints": object
-    - "optional_preferences": object
-    
-    Examples:
-    - For packaging suppliers under 30 days in South India and food-grade:
-      {{"entity_type": "suppliers", "hard_constraints": {{"location": "South India", "certifications": ["food-grade"], "max_lead_time": 30}}, "optional_preferences": {{}}}}
-    """
-    
-    try:
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(response_mime_type="application/json")
-        )
-        data = json.loads(response.text)
-        return data.get("entity_type"), data.get("hard_constraints", {}), data.get("optional_preferences", {})
-    except Exception as e:
-        print(f"Gemini parsing failed: {e}. Falling back to simulated parser.")
-        return parse_query_simulated(query)
-
-def query_gemini_outreach(api_key: str, query: str, matches: list) -> str:
-    """
-    Use live Gemini model to draft outreach message.
-    """
-    client = genai.Client(api_key=api_key)
-    
-    match_details = ""
-    for m in matches[:3]:
-        ent = m["entity"]
-        match_details += f"- {ent.get('name', ent.get('title'))} (Contact: {ent.get('contact')})\n"
-        
-    prompt = f"""
-    Create a professional outreach message draft based on:
-    User Request: "{query}"
-    Top matches found:
-    {match_details}
-    
-    Write a concise, professional message introducing ourselves and asking for a quote or collaboration.
-    """
-    try:
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt
-        )
-        return response.text.strip()
-    except Exception as e:
-        print(f"Gemini outreach drafting failed: {e}. Falling back to simulated draft.")
-        return generate_outreach_simulated(query, matches)
 
 def generate_outreach_simulated(query: str, matches: list) -> str:
     """
@@ -357,14 +291,8 @@ def run_agent_search(query: str, force_simulated: bool = False) -> dict:
             "outreach_draft": ""
         }
         
-    api_key = os.environ.get("GEMINI_API_KEY")
-    use_live = api_key is not None and not force_simulated
-
     # Step 1: Extract Constraints
-    if use_live:
-        entity_type, hard_constraints, optional_preferences = query_gemini_parse(api_key, query)
-    else:
-        entity_type, hard_constraints, optional_preferences = parse_query_simulated(query)
+    entity_type, hard_constraints, optional_preferences = parse_query_simulated(query)
 
     # Step 2: Create Execution Plan
     plan_steps = [
@@ -514,10 +442,7 @@ def run_agent_search(query: str, force_simulated: bool = False) -> dict:
         risks.append("No candidates met the required hard constraints.")
 
     # Step 6: Draft Outreach Message
-    if use_live and final_matches:
-        outreach = query_gemini_outreach(api_key, query, final_matches)
-    else:
-        outreach = generate_outreach_simulated(query, final_matches)
+    outreach = generate_outreach_simulated(query, final_matches)
 
     return {
         "status": status_msg,

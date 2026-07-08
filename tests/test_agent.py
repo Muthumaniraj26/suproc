@@ -6,7 +6,7 @@ from agent.validator import validate_entity, CURRENT_DATE_STR
 # 1. Clean query with successful results
 def test_perfect_request_clean_results():
     query = "Find me 3 food-grade packaging suppliers in South India with lead time under 30 days."
-    # We force simulated mode to run locally without Gemini keys in pytest
+    # We run the local simulated search parser in pytest
     res = run_agent_search(query, force_simulated=True)
     
     assert res["status"] == "Awaiting user approval"

@@ -32,31 +32,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const approveBtn = document.getElementById("approve-btn");
     const rejectBtn = document.getElementById("reject-btn");
     const toast = document.getElementById("toast");
-    const themeSelector = document.getElementById("theme-selector");
-    
     const exampleBtns = document.querySelectorAll(".example-btn");
 
     // State Variables
     let isRunning = false;
-
-    // Initialize Theme
-    const savedTheme = localStorage.getItem("app-theme") || "theme-amber";
-    themeSelector.value = savedTheme;
-    applyTheme(savedTheme);
-
-    themeSelector.addEventListener("change", (e) => {
-        const theme = e.target.value;
-        applyTheme(theme);
-        localStorage.setItem("app-theme", theme);
-        showToast("Theme changed successfully!");
-    });
-
-    function applyTheme(theme) {
-        document.body.className = "";
-        if (theme !== "theme-amber") {
-            document.body.classList.add(theme);
-        }
-    }
 
     // Toast Toast Utility
     function showToast(message, type = "success") {
