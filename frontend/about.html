@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Guide - AI Agent Procurement System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-section {
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        .guide-hero {
+            padding: 40px 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.08), rgba(244, 63, 94, 0.04));
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--panel-border);
+        }
+        .guide-hero h2 {
+            font-size: 28px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .guide-hero p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .guide-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 900px) {
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .guide-card {
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .guide-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--panel-hover-border);
+        }
+        .guide-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .guide-card h3 .icon {
+            font-size: 20px;
+        }
+        .guide-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .guide-card ul {
+            padding-left: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .guide-card ul li {
+            margin-bottom: 6px;
+        }
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .tool-tag {
+            background: rgba(217, 119, 6, 0.08);
+            border: 1px solid var(--panel-border);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+        }
+        body.theme-rose .tool-tag {
+            background: rgba(244, 63, 94, 0.08);
+        }
+        body.theme-mint .tool-tag {
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .flow-diagram-card {
+            grid-column: span 2;
+            padding: 30px;
+        }
+        @media (max-width: 900px) {
+            .flow-diagram-card {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo-area">
+                <span class="logo-icon">▲</span>
+                <div>
+                    <h1>Antigravity AI Agent</h1>
+                    <p class="subtitle">Autonomous Search, Match & Constraint Verification System</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="about.html" class="nav-link active">System Guide</a>
+            </nav>
+
+            <div class="session-info">
+                <div class="theme-select-container">
+                    <select id="theme-selector" class="theme-dropdown" aria-label="Theme Selector">
+                        <option value="theme-amber">🌅 Sunny Amber (Default)</option>
+                        <option value="theme-rose">🌸 Soft Rose</option>
+                        <option value="theme-mint">🍃 Creamy Mint</option>
+                    </select>
+                </div>
+                <div class="time-badge">
+                    <span class="label">SYSTEM DATE:</span>
+                    <span class="value">2026-07-06</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN HUB LAYOUT -->
+        <section class="guide-section">
+            <div class="guide-hero">
+                <h2>System Architecture Guide</h2>
+                <p>Welcome to the guide page. Here we document the core logic, technological foundations, and constraints verification boundaries that make this local match-making agent auditable and secure.</p>
+            </div>
+
+            <div class="guide-grid">
+                <!-- PURPOSE CARD -->
+                <div class="guide-card glass-panel">
+                    <h3><span class="icon">🎯</span> Project Purpose</h3>
+                    <p>Standard AI procurement networks delegate database retrievals directly to LLMs, exposing enterprises to hallucinations and security prompt-injection threats. This project resolves these issues using a hybrid cognitive-deterministic search engine.</p>
+                    <p><strong>Key Objectives:</strong></p>
+                    <ul>
+                        <li><strong>Zero Hallucinations:</strong> All search actions, address geofencing, and certification queries run strictly in static code.</li>
+                        <li><strong>Auditable Decisions:</strong> Computes clear mathematical weights for matches instead of leaving ranking to black-box LLM judgment.</li>
+                        <li><strong>Continuous Integrity:</strong> Self-corrects searches when entities fail security or constraint validation rules.</li>
+                    </ul>
+                </div>
+
+                <!-- TECHNIQUES CARD -->
+                <div class="guide-card glass-panel">
+                    <h3><span class="icon">⚙️</span> Key Techniques</h3>
+                    <p>We leverage strict software boundaries to manage the agent's workspace:</p>
+                    <ul>
+                        <li><strong>Cognitive-Deterministic Separation:</strong> The LLM parses natural language query rules into structured JSON. The execution, retrieval, and validation are handled by pure code.</li>
+                        <li><strong>Geofencing Validation:</strong> Compares claimed search locations against Indian states/regions using address regex scans (detecting fake addresses).</li>
+                        <li><strong>Automated Self-Correction:</strong> A validation loop detects constraint exceptions, excludes the offending record, and re-queries alternative entries (caps at 3 loops).</li>
+                        <li><strong>Threat Sanitization:</strong> Blocks prompt injection payloads embedded inside database records to isolate malicious commands.</li>
+                    </ul>
+                </div>
+
+                <!-- TOOLS & TECH CARD -->
+                <div class="guide-card glass-panel">
+                    <h3><span class="icon">🛠️</span> Tools & Technology Stack</h3>
+                    <p>The application is designed to operate locally, securely, and offline if needed:</p>
+                    <ul>
+                        <li><strong>FastAPI & Uvicorn:</strong> Serves the REST API endpoints and mounts the dashboard static directory.</li>
+                        <li><strong>Pydantic v2:</strong> Validates input requirements, structured plans, and match schemas.</li>
+                        <li><strong>Ollama & Gemini:</strong> Handles requirement translation (with simulated fallback parsers for offline safety).</li>
+                        <li><strong>Pytest:</strong> Executes the 29-test verification suite covering scoring weights, security defenses, and self-correction.</li>
+                    </ul>
+                    <div class="tools-list">
+                        <span class="tool-tag">FastAPI</span>
+                        <span class="tool-tag">Python 3.10+</span>
+                        <span class="tool-tag">Pydantic v2</span>
+                        <span class="tool-tag">Ollama</span>
+                        <span class="tool-tag">Gemini API</span>
+                        <span class="tool-tag">Pytest</span>
+                        <span class="tool-tag">HTML5/CSS3</span>
+                    </div>
+                </div>
+
+                <!-- BOUNDARY DIAGRAM CARD -->
+                <div class="guide-card glass-panel">
+                    <h3><span class="icon">🛡️</span> Security & Compliance Guard</h3>
+                    <p>In addition to performance scoring, the system evaluates three core security layers:</p>
+                    <ul>
+                        <li><strong>Sanitization Layer:</strong> Replaces instructions in user queries and raw record values with safe tokens before evaluation.</li>
+                        <li><strong>Auditable Score Breakdown:</strong> Transparency metrics showing weight points (30% Relevance, 20% Location, 25% Constraints, 15% Capacity, 10% Reputation).</li>
+                        <li><strong>Human-in-the-Loop Approval:</strong> Final email outreach remains pending until explicit approval is clicked.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Theme selector logic script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const themeSelector = document.getElementById("theme-selector");
+            const savedTheme = localStorage.getItem("app-theme") || "theme-amber";
+            themeSelector.value = savedTheme;
+            applyTheme(savedTheme);
+
+            themeSelector.addEventListener("change", (e) => {
+                const theme = e.target.value;
+                applyTheme(theme);
+                localStorage.setItem("app-theme", theme);
+            });
+
+            function applyTheme(theme) {
+                document.body.className = "";
+                if (theme !== "theme-amber") {
+                    document.body.classList.add(theme);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

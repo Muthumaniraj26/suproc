@@ -1,0 +1,92 @@
+[
+  {
+    "id": "proj_01",
+    "title": "DeFi Yield Aggregator Audit",
+    "required_skills": ["smart contract auditor", "solidity"],
+    "budget": 15000,
+    "deadline": "2026-08-31",
+    "status": "open"
+  },
+  {
+    "id": "proj_02",
+    "title": "E-commerce Website Frontend",
+    "required_skills": ["react developer", "typescript"],
+    "budget": 8000,
+    "deadline": "2026-09-15",
+    "status": "open"
+  },
+  {
+    "id": "proj_03",
+    "title": "AI Recommendation Engine",
+    "required_skills": ["python developer", "machine learning"],
+    "budget": 25000,
+    "deadline": "2026-10-31",
+    "status": "open"
+  },
+  {
+    "id": "proj_04",
+    "title": "Corporate Branding & UI/UX",
+    "required_skills": ["ui/ux designer", "figma"],
+    "budget": 5000,
+    "deadline": "2026-08-15",
+    "status": "open"
+  },
+  {
+    "id": "proj_05",
+    "title": "Solidity Audit and Optimization",
+    "required_skills": ["smart contract auditor", "solidity"],
+    "budget": 12000,
+    "deadline": "2026-08-20",
+    "status": "open"
+  },
+  {
+    "id": "proj_06",
+    "title": "Cloud Migration DevOps",
+    "required_skills": ["devops engineer", "aws"],
+    "budget": 18000,
+    "deadline": "2026-09-30",
+    "status": "open"
+  },
+  {
+    "id": "proj_07",
+    "title": "Past Project Audit",
+    "required_skills": ["smart contract auditor"],
+    "budget": 5000,
+    "deadline": "2025-05-01",
+    "status": "closed",
+    "notes": "Closed historical project."
+  },
+  {
+    "id": "proj_08",
+    "title": "Mobile App Prototype",
+    "required_skills": ["ui/ux designer", "figma"],
+    "budget": 9000,
+    "deadline": "2026-08-30",
+    "status": "open"
+  },
+  {
+    "id": "proj_09",
+    "title": "FastAPI Microservices Setup",
+    "required_skills": ["python developer", "fastapi"],
+    "budget": 10000,
+    "deadline": "2026-07-25",
+    "status": "open",
+    "notes": "Fast turnaround setup."
+  },
+  {
+    "id": "proj_10",
+    "title": "NFT Marketplace Development",
+    "required_skills": ["react developer", "solidity"],
+    "budget": 20000,
+    "deadline": "2026-10-15",
+    "status": "open"
+  },
+  {
+    "id": "proj_11",
+    "title": "Rust Smart Contract Audit",
+    "required_skills": ["smart contract auditor", "rust"],
+    "budget": 16000,
+    "deadline": "2026-09-01",
+    "status": "open"
+  }
+]

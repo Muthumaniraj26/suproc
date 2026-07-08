@@ -1,0 +1,162 @@
+[
+  {
+    "id": "prof_01",
+    "name": "Arun Kumar",
+    "skills": ["smart contract auditor", "solidity", "ethereum"],
+    "hourly_rate": 75,
+    "availability": "available",
+    "location": "Tamil Nadu",
+    "past_ratings": 4.9,
+    "certifications": ["Certified Solidity Developer"]
+  },
+  {
+    "id": "prof_02",
+    "name": "Deepika Rao",
+    "skills": ["ui/ux designer", "figma", "web design"],
+    "hourly_rate": 60,
+    "availability": "available",
+    "location": "Karnataka",
+    "past_ratings": 4.7,
+    "certifications": ["Figma Professional"]
+  },
+  {
+    "id": "prof_03",
+    "name": "Karan Sharma",
+    "skills": ["python developer", "django", "fastapi"],
+    "hourly_rate": 80,
+    "availability": "available",
+    "location": "Maharashtra",
+    "past_ratings": 4.8,
+    "certifications": ["Python Certified Expert"]
+  },
+  {
+    "id": "prof_04",
+    "name": "Sneha Patil",
+    "skills": ["react developer", "typescript", "frontend"],
+    "hourly_rate": 55,
+    "availability": "unavailable",
+    "location": "Maharashtra",
+    "past_ratings": 4.6,
+    "certifications": []
+  },
+  {
+    "id": "prof_05",
+    "name": "Vijay Nair",
+    "skills": ["smart contract auditor", "solidity"],
+    "hourly_rate": 90,
+    "availability": "available",
+    "location": "Kerala",
+    "past_ratings": 4.4,
+    "certifications": ["Certified Solidity Developer"]
+  },
+  {
+    "id": "prof_06",
+    "name": "Ananya Iyer",
+    "skills": ["smart contract auditor", "solidity", "security"],
+    "hourly_rate": 120,
+    "availability": "available",
+    "location": "Tamil Nadu",
+    "past_ratings": 4.95,
+    "certifications": ["Certified Security Expert"]
+  },
+  {
+    "id": "prof_07",
+    "name": "Rahul Verma",
+    "skills": ["python developer", "machine learning"],
+    "hourly_rate": 65,
+    "availability": "available",
+    "location": "Haryana",
+    "past_ratings": 4.2,
+    "certifications": []
+  },
+  {
+    "id": "prof_08",
+    "name": "Preeti Reddy",
+    "skills": ["react developer", "tailwind"],
+    "hourly_rate": 50,
+    "availability": "available",
+    "location": "Telangana",
+    "past_ratings": 4.5,
+    "certifications": ["React Advanced Cert"]
+  },
+  {
+    "id": "prof_09",
+    "name": "Amit Gupta",
+    "skills": ["devops engineer", "aws", "docker"],
+    "hourly_rate": 85,
+    "availability": "available",
+    "location": "Delhi",
+    "past_ratings": 4.7,
+    "certifications": ["AWS Solutions Architect"]
+  },
+  {
+    "id": "prof_10",
+    "name": "Divya Joshi",
+    "skills": ["ui/ux designer"],
+    "hourly_rate": 45,
+    "availability": "available",
+    "location": "Gujarat",
+    "past_ratings": 4.3,
+    "certifications": []
+  },
+  {
+    "id": "prof_11",
+    "name": "Srinivas Raju",
+    "skills": ["smart contract auditor", "solidity"],
+    "hourly_rate": 150,
+    "availability": "available",
+    "location": "Karnataka",
+    "past_ratings": 4.9,
+    "certifications": ["Certified Solidity Developer"]
+  },
+  {
+    "id": "prof_12",
+    "name": "Harish Kumar",
+    "skills": ["python developer", "fastapi"],
+    "hourly_rate": 70,
+    "availability": "available",
+    "location": "Tamil Nadu",
+    "past_ratings": 4.1,
+    "certifications": []
+  },
+  {
+    "id": "prof_13",
+    "name": "Meera Sen",
+    "skills": ["content writer", "seo"],
+    "hourly_rate": 35,
+    "availability": "available",
+    "location": "West Bengal",
+    "past_ratings": 4.0,
+    "certifications": []
+  },
+  {
+    "id": "prof_14",
+    "name": "Rajesh Pillai",
+    "skills": ["smart contract auditor", "rust", "solidity"],
+    "hourly_rate": 100,
+    "availability": "available",
+    "location": "Kerala",
+    "past_ratings": 4.6,
+    "certifications": ["Certified Solidity Developer"]
+  },
+  {
+    "id": "prof_15",
+    "name": "Pooja Malhotra",
+    "skills": ["project manager", "agile"],
+    "hourly_rate": 95,
+    "availability": "available",
+    "location": "Maharashtra",
+    "past_ratings": 4.7,
+    "certifications": ["PMP"]
+  },
+  {
+    "id": "prof_16",
+    "name": "Vikram Rao",
+    "skills": ["smart contract auditor", "solidity"],
+    "hourly_rate": 70,
+    "location": "Telangana",
+    "past_ratings": 4.4,
+    "certifications": [],
+    "notes": "Missing availability field."
+  }
+]
